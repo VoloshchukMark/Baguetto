@@ -1,0 +1,87 @@
+[gd_scene load_steps=6 format=3 uid="uid://drnt47icjx27o"]
+
+[ext_resource type="PackedScene" uid="uid://b0tdk4qhp2kde" path="res://Scenes/player.tscn" id="1_i04dx"]
+[ext_resource type="Script" uid="uid://dg0crbs0e6t65" path="res://Scripts/root.gd" id="1_vnucn"]
+[ext_resource type="PackedScene" uid="uid://cbq2dlnxewwql" path="res://Scenes/ground.tscn" id="2_8pvmw"]
+[ext_resource type="PackedScene" uid="uid://ft8xr25vbf2t" path="res://Scenes/killzone.tscn" id="4_c3mwy"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4g5cr"]
+
+[node name="Root" type="Node2D"]
+script = ExtResource("1_vnucn")
+
+[node name="Player" parent="." instance=ExtResource("1_i04dx")]
+position = Vector2(185, 506)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(18, -12)
+scale = Vector2(-3.32, 1)
+zoom = Vector2(4, 4)
+limit_bottom = 600
+position_smoothing_enabled = true
+position_smoothing_speed = 3.0
+
+[node name="Platforms" type="Node" parent="."]
+
+[node name="Ground3" parent="Platforms" instance=ExtResource("2_8pvmw")]
+position = Vector2(634.534, 437.7)
+scale = Vector2(0.0255467, 0.0200644)
+
+[node name="Ground2" parent="Platforms" instance=ExtResource("2_8pvmw")]
+position = Vector2(-37, 549)
+scale = Vector2(0.439035, 0.357162)
+
+[node name="Ground2" parent="Platforms/Ground2" instance=ExtResource("2_8pvmw")]
+position = Vector2(1241.73, -77.0898)
+scale = Vector2(0.159455, 0.129719)
+
+[node name="Ground2" parent="Platforms/Ground2/Ground2" instance=ExtResource("2_8pvmw")]
+position = Vector2(1411.81, -916.595)
+scale = Vector2(2.28856, 3.33853)
+
+[node name="Ground4" parent="Platforms" instance=ExtResource("2_8pvmw")]
+position = Vector2(681, 419)
+scale = Vector2(0.0255467, 0.0200644)
+
+[node name="Ground5" parent="Platforms" instance=ExtResource("2_8pvmw")]
+position = Vector2(726, 395)
+scale = Vector2(0.0255467, 0.0200644)
+
+[node name="Ground6" parent="Platforms" instance=ExtResource("2_8pvmw")]
+position = Vector2(681, 360)
+scale = Vector2(0.0255467, 0.0200644)
+
+[node name="Ground7" parent="Platforms" instance=ExtResource("2_8pvmw")]
+position = Vector2(634, 337)
+scale = Vector2(0.0255467, 0.0200644)
+
+[node name="Ground8" parent="Platforms" instance=ExtResource("2_8pvmw")]
+position = Vector2(634.534, 437.7)
+scale = Vector2(0.0255467, 0.0200644)
+
+[node name="Ground9" parent="Platforms" instance=ExtResource("2_8pvmw")]
+position = Vector2(515, 350)
+scale = Vector2(0.0655516, 0.0200644)
+
+[node name="Ground10" parent="Platforms" instance=ExtResource("2_8pvmw")]
+position = Vector2(450, 316)
+scale = Vector2(0.0255467, 0.0200644)
+
+[node name="Ground11" parent="Platforms" instance=ExtResource("2_8pvmw")]
+position = Vector2(522, 276)
+scale = Vector2(0.0655418, 0.0200644)
+
+[node name="Ground12" parent="Platforms" instance=ExtResource("2_8pvmw")]
+position = Vector2(649, 247)
+rotation = 0.22082
+scale = Vector2(0.247285, -0.0770407)
+
+[node name="Ground13" parent="Platforms" instance=ExtResource("2_8pvmw")]
+position = Vector2(929, 308)
+scale = Vector2(0.0655418, 0.0200644)
+
+[node name="Killzone" parent="." instance=ExtResource("4_c3mwy")]
+position = Vector2(124, 664)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+shape = SubResource("WorldBoundaryShape2D_4g5cr")
